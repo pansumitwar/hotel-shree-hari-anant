@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Host: https://hotelshreeharianant.com
+Sitemap: https://hotelshreeharianant.com/sitemap.xml

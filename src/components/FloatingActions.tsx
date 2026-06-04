@@ -1,5 +1,3 @@
-"use client";
-
 import { MessageCircle, Phone } from "lucide-react";
 import { SITE } from "@/lib/site";
 

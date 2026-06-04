@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { SITE } from "@/lib/site";
 
@@ -23,7 +23,6 @@ export function Footer() {
               meals, and care for every pilgrim.
             </p>
           </div>
-
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-midnight mb-4">
               Quick links
@@ -32,7 +31,7 @@ export function Footer() {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
-                    href={link.href}
+                    to={link.href}
                     className="text-warm-gray hover:text-saffron transition-colors"
                   >
                     {link.label}
@@ -41,7 +40,6 @@ export function Footer() {
               ))}
             </ul>
           </div>
-
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-midnight mb-4">
               Contact
@@ -81,11 +79,8 @@ export function Footer() {
             </ul>
           </div>
         </div>
-
         <div className="mt-12 pt-8 border-t border-midnight/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-warm-gray">
-          <p suppressHydrationWarning>
-            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
-          </p>
+          <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
           <p>Badrinath, Uttarakhand · India 246422</p>
         </div>
       </div>

@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { SITE } from "./site";
 
-/** Set NEXT_PUBLIC_SITE_URL in production (e.g. https://www.hotelshreeharianant.com) */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-  "https://www.hotelshreeharianant.com";
+  (import.meta.env.VITE_SITE_URL || "https://hotelshreeharianant.com").replace(
+    /\/$/,
+    ""
+  );
 
 export const DEFAULT_OG_IMAGE = "https://i.postimg.cc/fW6dCFKQ/Image01.jpg";
 
@@ -25,83 +25,35 @@ export const SITE_KEYWORDS = [
   "himalayan hotel badrinath",
 ] as const;
 
+export type PageSeoKey = keyof typeof PAGE_SEO;
+
 type PageSeoInput = {
   title: string;
   description: string;
   path: string;
-  keywords?: string[];
   noIndex?: boolean;
 };
 
-export function createPageMetadata({
+export function getPageMeta({
   title,
   description,
   path,
-  keywords = [],
   noIndex = false,
-}: PageSeoInput): Metadata {
+}: PageSeoInput) {
   const canonical = `${SITE_URL}${path === "/" ? "" : path}`;
-  const allKeywords = [...new Set([...SITE_KEYWORDS, ...keywords])];
-  const ogTitle =
-    path === "/" ? title : `${title} | ${SITE.name}`;
+  const ogTitle = path === "/" ? title : `${title} | ${SITE.name}`;
+  const keywords = SITE_KEYWORDS.join(", ");
 
   return {
-    title:
-      path === "/"
-        ? { absolute: title }
-        : title,
+    title: path === "/" ? title : `${title} | ${SITE.name}`,
     description,
-    keywords: allKeywords,
-    authors: [{ name: SITE.name }],
-    creator: SITE.name,
-    publisher: SITE.name,
-    robots: noIndex
-      ? { index: false, follow: false }
-      : {
-          index: true,
-          follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-          },
-        },
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      type: "website",
-      locale: "en_IN",
-      url: canonical,
-      siteName: SITE.name,
-      title: ogTitle,
-      description,
-      images: [
-        {
-          url: DEFAULT_OG_IMAGE,
-          width: 1200,
-          height: 630,
-          alt: `${SITE.name} — Badrinath Himalayan hotel`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: ogTitle,
-      description,
-      images: [DEFAULT_OG_IMAGE],
-    },
-    other: {
-      "geo.region": "IN-UT",
-      "geo.placename": "Badrinath",
-      "geo.position": "30.737462;79.496421",
-      ICBM: "30.737462, 79.496421",
-    },
+    canonical,
+    ogTitle,
+    keywords,
+    noIndex,
   };
 }
 
-/** Per-route SEO copy */
 export const PAGE_SEO = {
   home: {
     title:
@@ -153,3 +105,13 @@ export const PAGE_SEO = {
     noIndex: true,
   },
 } as const;
+
+export const SITEMAP_ROUTES = [
+  { path: "", priority: "1.0", changefreq: "weekly" },
+  { path: "/rooms", priority: "0.9", changefreq: "monthly" },
+  { path: "/booking", priority: "0.95", changefreq: "weekly" },
+  { path: "/about", priority: "0.8", changefreq: "monthly" },
+  { path: "/gallery", priority: "0.75", changefreq: "monthly" },
+  { path: "/nearby", priority: "0.8", changefreq: "monthly" },
+  { path: "/contact", priority: "0.85", changefreq: "monthly" },
+] as const;

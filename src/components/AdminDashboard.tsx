@@ -1,8 +1,13 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import {
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  type User as FirebaseUser,
+} from "firebase/auth";
 import { Logo } from "@/components/Logo";
+import { FirebaseNotice } from "@/components/FirebaseNotice";
 import {
   LogOut,
   Trash2,
@@ -12,37 +17,24 @@ import {
   Mail,
   Users,
 } from "lucide-react";
+import { auth, isFirebaseConfigured } from "@/lib/firebase";
+import { deleteBooking, getBookings, type Booking } from "@/lib/bookings";
 import { SITE } from "@/lib/site";
 
-type Booking = {
-  id: string;
-  name: string;
-  phone: string;
-  email: string;
-  checkIn: string;
-  checkOut: string;
-  guests: number;
-  roomType?: string;
-  createdAt: string;
-};
-
-type LoginForm = { username: string; password: string };
+type LoginForm = { email: string; password: string };
 
 export function AdminDashboard() {
-  const [loggedIn, setLoggedIn] = useState(false);
+  const [user, setUser] = useState<FirebaseUser | null>(null);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loginError, setLoginError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const { register, handleSubmit, formState: { errors } } =
-    useForm<LoginForm>();
+  const { register, handleSubmit } = useForm<LoginForm>();
 
   const loadBookings = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/bookings");
-      const data = await res.json();
-      setBookings(data.bookings ?? []);
+      setBookings(await getBookings());
     } catch {
       setBookings([]);
     } finally {
@@ -51,35 +43,35 @@ export function AdminDashboard() {
   };
 
   useEffect(() => {
-    if (sessionStorage.getItem("shreeHariAdmin") === "true") {
-      setLoggedIn(true);
-      loadBookings();
-    }
+    if (!auth) return;
+    return onAuthStateChanged(auth, (u) => {
+      setUser(u);
+      if (u) loadBookings();
+      else setBookings([]);
+    });
   }, []);
 
-  const onLogin = (data: LoginForm) => {
-    if (
-      data.username === SITE.adminUser &&
-      data.password === SITE.adminPass
-    ) {
-      setLoggedIn(true);
-      sessionStorage.setItem("shreeHariAdmin", "true");
-      setLoginError("");
-      loadBookings();
-    } else {
-      setLoginError("Invalid credentials");
+  const onLogin = async (data: LoginForm) => {
+    if (!auth) {
+      setLoginError("Firebase is not configured.");
+      return;
+    }
+    setLoginError("");
+    try {
+      await signInWithEmailAndPassword(auth, data.email.trim(), data.password);
+    } catch {
+      setLoginError("Invalid email or password");
     }
   };
 
-  const logout = () => {
-    setLoggedIn(false);
-    sessionStorage.removeItem("shreeHariAdmin");
+  const logout = async () => {
+    if (auth) await signOut(auth);
   };
 
-  const deleteBooking = async (id: string) => {
+  const handleDelete = async (id: string) => {
     if (!confirm("Delete this booking?")) return;
     try {
-      await fetch(`/api/bookings/${id}`, { method: "DELETE" });
+      await deleteBooking(id);
       await loadBookings();
     } catch {
       alert("Delete failed");
@@ -93,7 +85,17 @@ export function AdminDashboard() {
       year: "numeric",
     });
 
-  if (!loggedIn) {
+  if (!isFirebaseConfigured()) {
+    return (
+      <div className="min-h-[80vh] flex items-center justify-center px-4 bg-cream">
+        <div className="max-w-md w-full bg-white p-8 shadow-lg">
+          <FirebaseNotice />
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center px-4 bg-midnight pattern-dots">
         <div className="w-full max-w-md bg-white p-10 shadow-2xl border-t-4 border-saffron">
@@ -103,7 +105,7 @@ export function AdminDashboard() {
             </div>
             <h1 className="font-display text-2xl text-midnight">Admin Access</h1>
             <p className="text-warm-gray text-sm mt-2">
-              {SITE.name} booking management
+              {SITE.name} — sign in with your Firebase admin account
             </p>
           </div>
           {loginError && (
@@ -112,11 +114,11 @@ export function AdminDashboard() {
           <form onSubmit={handleSubmit(onLogin)} className="space-y-5">
             <div>
               <label className="text-xs uppercase tracking-wider font-semibold">
-                Username
+                Email
               </label>
               <input
-                type="text"
-                {...register("username", { required: true })}
+                type="email"
+                {...register("email", { required: true })}
                 className="mt-1 w-full border border-midnight/20 px-4 py-3 focus:border-saffron outline-none"
               />
             </div>
@@ -152,7 +154,7 @@ export function AdminDashboard() {
               <div>
                 <h1 className="font-display text-3xl text-midnight">Bookings</h1>
                 <p className="text-warm-gray text-sm mt-1">
-                  Stored in <code className="text-xs bg-cream px-1">data/bookings.json</code>
+                  Stored in Firebase Firestore
                 </p>
               </div>
             </div>
@@ -221,7 +223,7 @@ export function AdminDashboard() {
                       <td className="py-4">
                         <button
                           type="button"
-                          onClick={() => deleteBooking(b.id)}
+                          onClick={() => handleDelete(b.id)}
                           className="text-red-600 hover:text-red-800"
                           title="Delete"
                         >

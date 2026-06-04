@@ -13,6 +13,4 @@ export const SITE = {
     "Namaste! I would like to inquire about a stay at Hotel Shree Hari Anant, Badrinath.",
   checkIn: "12:00 PM",
   checkOut: "11:00 AM",
-  adminUser: "adminShreeHari",
-  adminPass: "Anant$Badrinath2026",
 } as const;

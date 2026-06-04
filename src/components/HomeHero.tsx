@@ -1,9 +1,7 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { ArrowRight, Phone } from "lucide-react";
+import { CoverImage } from "@/components/CoverImage";
 import { SITE } from "@/lib/site";
 import { IMAGES } from "@/lib/images";
 
@@ -27,13 +25,11 @@ export function HomeHero() {
             i === slide ? "opacity-100" : "opacity-0"
           }`}
         >
-          <Image
+          <CoverImage
             src={s.src}
             alt={s.alt}
-            fill
             className="object-cover scale-105"
             priority={i === 0}
-            sizes="100vw"
           />
         </div>
       ))}
@@ -54,7 +50,7 @@ export function HomeHero() {
             </p>
             <div className="flex flex-wrap gap-4 mt-10">
               <Link
-                href="/booking"
+                to="/booking"
                 className="inline-flex items-center gap-2 bg-saffron text-midnight px-8 py-4 font-semibold tracking-wide uppercase text-sm hover:bg-saffron-light transition-colors"
               >
                 Reserve Your Stay

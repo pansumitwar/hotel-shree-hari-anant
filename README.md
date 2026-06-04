@@ -1,52 +1,49 @@
 # Hotel Shree Hari Anant — Badrinath
 
-Next.js website for **Hotel Shree Hari Anant** with JSON-based booking storage (no Firebase).
+Static **React + Vite** website for **Hotel Shree Hari Anant**. Bookings use **Firebase Firestore** (works on GoDaddy cPanel without Node.js).
 
 ## Setup
 
 ```bash
-cd hotel-shree-hari-anant
 npm install
+cp .env.example .env.local
+# Fill Firebase keys — see FIREBASE-SETUP.md
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:5173
 
 ## Bookings
 
-- Data file: `data/bookings.json`
-- API: `GET/POST /api/bookings`, `DELETE /api/bookings/[id]`
-- Admin panel: `/admin` (credentials in `src/lib/site.ts`)
+- Storage: **Firebase Firestore** collection `bookings`
+- Public form: `/booking`
+- Admin: `/admin` (Firebase Auth email/password)
+- Rules: `firestore.rules`
 
-**Note:** File writes work when the app runs on a server with a writable filesystem. On read-only hosts (e.g. some serverless deploys), use a VPS, Node server, or switch storage later.
+Static hosting **cannot** read/write `data/bookings.json` on the server. Firebase replaces that.
 
-## Update room photos
+## Deploy to GoDaddy cPanel
 
-Edit image URLs in `src/lib/images.ts` — same postimg links are pre-filled for you to replace.
+1. [FIREBASE-SETUP.md](./FIREBASE-SETUP.md) — configure Firebase  
+2. `npm run build`  
+3. [DEPLOY-STATIC.md](./DEPLOY-STATIC.md) — upload `dist/` to `public_html`
+
+## Domain
+
+Production: **https://hotelshreeharianant.com** (`VITE_SITE_URL` in `.env.local`)
 
 ## Hotel details
 
 | Field | Value |
 |-------|--------|
 | Phone | +91 75790 00878 |
+| Email | contact@hotelshreeharianant.com |
 | Maps | [Google Maps](https://maps.app.goo.gl/xjqG271XbdQKoUsw9?g_st=iw) |
+
+## Update room photos
+
+Edit `src/lib/images.ts`.
 
 ## SEO
 
-Set your live domain before deploying:
-
-```bash
-# .env.local
-NEXT_PUBLIC_SITE_URL=https://www.your-domain.com
-```
-
-This powers canonical URLs, `sitemap.xml`, `robots.txt`, Open Graph tags, Twitter cards, and JSON-LD (Hotel, WebSite, LodgingBusiness, FAQ).
-
-Edit page titles and descriptions in `src/lib/seo.ts`.
-
-## Build
-
-```bash
-npm run build
-npm start
-```
+Page copy in `src/lib/seo.ts`. Meta tags via `react-helmet-async`. `sitemap.xml` generated on build.

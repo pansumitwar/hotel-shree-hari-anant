@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { CoverImage } from "@/components/CoverImage";
 
 type PageHeroProps = {
   image: string;
@@ -9,14 +9,7 @@ type PageHeroProps = {
 export function PageHero({ image, title, subtitle }: PageHeroProps) {
   return (
     <section className="relative h-[45vh] min-h-[320px] max-h-[480px] overflow-hidden">
-      <Image
-        src={image}
-        alt=""
-        fill
-        className="object-cover"
-        priority
-        sizes="100vw"
-      />
+      <CoverImage src={image} alt="" priority />
       <div className="absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/60 to-midnight/40" />
       <div className="absolute inset-0 pattern-dots opacity-40" />
       <div className="relative h-full flex flex-col justify-end max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-28">

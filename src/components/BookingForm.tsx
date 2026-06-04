@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import {
   Calendar,
@@ -12,6 +10,9 @@ import {
   AlertCircle,
   Bed,
 } from "lucide-react";
+import { FirebaseNotice } from "@/components/FirebaseNotice";
+import { saveBooking } from "@/lib/bookings";
+import { isFirebaseConfigured } from "@/lib/firebase";
 import { SITE } from "@/lib/site";
 
 type BookingFormData = {
@@ -25,7 +26,7 @@ type BookingFormData = {
 };
 
 export function BookingForm() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -42,26 +43,28 @@ export function BookingForm() {
   const today = new Date().toISOString().split("T")[0];
 
   const onSubmit = async (data: BookingFormData) => {
+    if (!isFirebaseConfigured()) {
+      setError("Online booking is not set up yet. Please call us directly.");
+      return;
+    }
+
     setIsSubmitting(true);
     setError(null);
 
     try {
-      const res = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...data,
-          guests: Number(data.guests),
-        }),
+      await saveBooking({
+        name: data.name.trim(),
+        phone: data.phone.trim(),
+        email: data.email.trim(),
+        checkIn: data.checkIn,
+        checkOut: data.checkOut,
+        guests: Number(data.guests),
+        roomType: data.roomType || undefined,
       });
-
-      if (!res.ok) {
-        throw new Error("Submission failed");
-      }
 
       reset();
       setSuccess(true);
-      setTimeout(() => router.push("/"), 4000);
+      setTimeout(() => navigate("/"), 4000);
     } catch {
       setError(
         "We could not save your request. Please call us directly or try again."
@@ -88,6 +91,7 @@ export function BookingForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <FirebaseNotice />
       {error && (
         <div className="flex gap-3 p-4 bg-red-50 border border-red-200 text-red-800 text-sm">
           <AlertCircle className="w-5 h-5 shrink-0" />
@@ -151,11 +155,7 @@ export function BookingForm() {
       <Field label="Room preference" error={errors.roomType?.message}>
         <div className="relative">
           <Bed className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-warm-gray" />
-          <select
-            {...register("roomType")}
-            className={inputClass(false)}
-            defaultValue=""
-          >
+          <select {...register("roomType")} className={inputClass(false)} defaultValue="">
             <option value="">No preference</option>
             <option value="Deluxe Himalayan">Deluxe Himalayan</option>
             <option value="Standard Comfort">Standard Comfort</option>
@@ -217,7 +217,7 @@ export function BookingForm() {
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSubmitting || !isFirebaseConfigured()}
         className="w-full bg-midnight text-cream py-4 font-semibold uppercase tracking-widest text-sm hover:bg-midnight-light disabled:opacity-50 transition-colors"
       >
         {isSubmitting ? "Sending…" : "Submit Reservation Request"}

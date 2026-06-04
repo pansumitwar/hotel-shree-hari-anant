@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { BRAND } from "@/lib/brand";
 import { SITE } from "@/lib/site";
 
@@ -32,7 +32,6 @@ export function Logo({
 
   const content =
     variant === "full" ? (
-      // Native img — Next/Image often hides local SVGs
       <img
         src={theme === "light" ? BRAND.logoLight : BRAND.logo}
         alt={BRAND.logoAlt}
@@ -75,7 +74,7 @@ export function Logo({
   if (linkToHome) {
     return (
       <Link
-        href="/"
+        to="/"
         className="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron rounded-sm"
       >
         {content}

@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { Logo } from "@/components/Logo";
@@ -18,7 +15,7 @@ const links = [
 ];
 
 export function Header() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -52,7 +49,7 @@ export function Header() {
             {links.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 className={`text-sm tracking-wide uppercase transition-colors relative py-1 ${
                   pathname === link.href
                     ? "text-saffron-light after:absolute after:bottom-0 after:left-0 after:right-0 after:h-px after:bg-saffron"
@@ -75,7 +72,7 @@ export function Header() {
 
           <button
             type="button"
-            className={`lg:hidden p-2 ${darkNav ? "text-cream" : "text-cream"}`}
+            className="lg:hidden p-2 text-cream"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -92,7 +89,7 @@ export function Header() {
           {links.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               className={`block text-lg font-display ${
                 pathname === link.href ? "text-saffron-light" : "text-cream/90"
               }`}
