@@ -1,0 +1,45 @@
+/** Room & gallery image URLs — update links here when you have new photos */
+export const IMAGES = {
+  hero: "https://i.postimg.cc/fW6dCFKQ/Image01.jpg",
+  slideshow: [
+    { src: "https://i.postimg.cc/VLZk4b1T/Image03.jpg", alt: "Himalayan panorama" },
+    { src: "https://i.postimg.cc/DZ0CrDcL/Image01.jpg", alt: "Pilgrim retreat" },
+    { src: "https://i.postimg.cc/j2sy6JT1/Image02.jpg", alt: "Mountain town" },
+    { src: "https://i.postimg.cc/1RnSPYZf/Image03.jpg", alt: "Sacred Badrinath" },
+    { src: "https://i.postimg.cc/BZ1rRLxT/Image02.jpg", alt: "Valley views" },
+    { src: "https://i.postimg.cc/L8d6rFYP/Image03.jpg", alt: "Alpine scenery" },
+    { src: "https://i.postimg.cc/fW6dCFKQ/Image01.jpg", alt: "Temple trail" },
+  ],
+  gallery: [
+    { url: "https://i.postimg.cc/DZ0CrDcL/Image01.jpg", alt: "Mountain vista" },
+    { url: "https://i.postimg.cc/j2sy6JT1/Image02.jpg", alt: "Hotel exterior" },
+    { url: "https://i.postimg.cc/261sk3gS/Image04.jpg", alt: "River valley" },
+    { url: "https://i.postimg.cc/1RnSPYZf/Image03.jpg", alt: "Snow peaks" },
+    { url: "https://i.postimg.cc/BZ1rRLxT/Image02.jpg", alt: "Townscape" },
+    { url: "https://i.postimg.cc/wjKTSYyL/Image04.jpg", alt: "Cloudy valley" },
+    { url: "https://i.postimg.cc/L8d6rFYP/Image03.jpg", alt: "Ridge line" },
+    { url: "https://i.postimg.cc/2Sp8PNbq/Image01.jpg", alt: "Hill village" },
+    { url: "https://i.postimg.cc/1RnSPYZf/Image03.jpg", alt: "Summit view" },
+  ],
+  aboutHero: "https://i.postimg.cc/s2c895d8/Scenery01.jpg",
+  bookingHero: "https://i.postimg.cc/d1LVb2FG/Badrinath.jpg",
+  contactHero: "https://i.postimg.cc/CM2Fqn0h/Bheem-Pul.jpg",
+  galleryHero: "https://i.postimg.cc/d1R09Htt/River.jpg",
+  nearbyHero: "https://i.postimg.cc/h4dY2XxK/Nearby.jpg",
+  /** Home amenities section: 1 wide + 2×2 grid (5 images, no empty cell) */
+  amenitiesGrid: [
+    "https://i.postimg.cc/s27fV6W6/Image02.jpg",
+    "https://i.postimg.cc/VLZk4b1T/Image03.jpg",
+    "https://i.postimg.cc/d1R09Htt/River.jpg",
+    "https://i.postimg.cc/fW6dCFKQ/Image01.jpg",
+    "https://i.postimg.cc/DZ0CrDcL/Image01.jpg",
+  ],
+  aboutGrid: [
+    "https://i.postimg.cc/DZ0CrDcL/Image01.jpg",
+    "https://i.postimg.cc/1RnSPYZf/Image03.jpg",
+    "https://i.postimg.cc/j2sy6JT1/Image02.jpg",
+    "https://i.postimg.cc/BZ1rRLxT/Image02.jpg",
+  ],
+  footer: "https://i.postimg.cc/VLZk4b1T/Image03.jpg",
+  videoPoster: "https://i.postimg.cc/DZ0CrDcL/Image01.jpg",
+} as const;

@@ -1,0 +1,5 @@
+# Prefer Next.js robots.ts at build time; this file is a fallback for static hosts.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/

@@ -1,0 +1,15 @@
+{
+  "bookings": [
+    {
+      "name": "Sumit Singh Panwar",
+      "phone": "9368423513",
+      "email": "ssp.11012000@gmail.com",
+      "checkIn": "2026-06-05",
+      "checkOut": "2026-06-06",
+      "guests": 2,
+      "roomType": "Deluxe Himalayan",
+      "id": "25457e5d-08fa-4a6a-b05f-2ad4c6e0230f",
+      "createdAt": "2026-06-04T05:18:54.048Z"
+    }
+  ]
+}
