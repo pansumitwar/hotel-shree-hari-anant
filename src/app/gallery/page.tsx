@@ -32,17 +32,20 @@ export default function GalleryPage() {
           <SectionHeading
             eyebrow="Video"
             title="Room Walkthrough"
-            description="A glimpse of our accommodation — upload your tour video to public/videos/Tour.webm"
+            description="Take a virtual tour of our rooms and see the comfort awaiting you in Badrinath."
             light
           />
           <div className="aspect-video bg-midnight-light border border-saffron/20 overflow-hidden">
             <video
               controls
-              className="w-full h-full object-contain"
+              playsInline
+              className="w-full h-full object-contain bg-black"
               poster={IMAGES.videoPoster}
               preload="metadata"
+              aria-label="Virtual room tour at Hotel Shree Hari Anant"
             >
-              <source src="/videos/Tour.webm" type="video/webm" />
+              <source src={IMAGES.galleryVideo} type="video/mp4" />
+              <source src={IMAGES.galleryVideo} type="video/quicktime" />
               Your browser does not support video playback.
             </video>
           </div>
